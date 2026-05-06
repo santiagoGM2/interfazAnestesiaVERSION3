@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════
+   PALETA SEPIA — Plano técnico industrial, estilo años 70
+   Manual de instrumentación con acabado Bauhaus
+══════════════════════════════════════════════════════════ */
+:root {
+  /* Fondos — papel sepia */
+  --sepia-bg:       #F2E8D5;   /* papel sepia principal */
+  --panel-bg:       #EAD9BF;   /* panel / cartucho */
+  --panel-deep:     #DDD0B0;   /* inset profundo */
+  --cream:          #F8F0E0;   /* crema para texto sobre oscuro */
+
+  /* Tinta — jerarquía de marrón */
+  --ink:            #2B1D14;   /* tinta oscura primaria */
+  --ink-mid:        #5C3A1E;   /* marrón medio */
+  --ink-dim:        #8A6640;   /* marrón atenuado */
+  --ink-faint:      #C4A882;   /* sepia claro */
+  --border:         #8A6640;   /* filete de tinta */
+
+  /* Acentos cromáticos — sin azul, sin cian */
+  --cinnabar:       #B5432A;   /* rojo cinabrio — peligro / agente */
+  --cinnabar-lite:  #F6DDD7;   /* fondo cinabrio suave */
+  --olive:          #6B7A3F;   /* verde oliva — normal / O₂ */
+  --olive-lite:     #DDE6CB;   /* fondo oliva suave */
+  --ochre:          #C28A2A;   /* ocre amarillo — advertencia / N₂O */
+  --ochre-lite:     #F5E8C0;   /* fondo ocre suave */
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Textura de papel sepia — noise fractal muy sutil */
+#root {
+  width: 100%;
+  max-width: 100%;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  background-color: var(--sepia-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  color: var(--ink);
+}
+
+/* ── Animación de flujo de gases ──────────────────────────── */
+@keyframes flowMove {
+  from { stroke-dashoffset: 12; }
+  to   { stroke-dashoffset: 0;  }
+}
+
+/* ── Scrollbar estilo papel ───────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: var(--panel-deep); }
+::-webkit-scrollbar-thumb  { background: var(--ink-dim); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-mid); }
+
+/* ── Range input — regleta milimétrica ───────────────────── */
+/* El thumb es cuadrado (border-radius: 2px) */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 19px;
+  border-radius: 2px;        /* cuadrado — estilo regleta */
+  background: var(--ink-mid);
+  cursor: pointer;
+  margin-top: -9px;
+  border: 1px solid var(--ink);
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  background: var(--ink);
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 1px;
+  background: transparent;
+}
+
+input[type='range']:disabled::-webkit-slider-thumb {
+  background: var(--ink-faint);
+  cursor: not-allowed;
+}
